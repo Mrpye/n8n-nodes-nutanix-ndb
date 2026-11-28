@@ -23,6 +23,7 @@
 		"dev": "n8n-node dev",
 		"lint": "n8n-node lint",
 		"lint:fix": "n8n-node lint --fix",
+		"test": "node --test",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},
@@ -37,7 +38,8 @@
 			"dist/credentials/NutanixNdbTokenApi.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/NutanixNdb/NutanixNdb.node.js"
+			"dist/nodes/NutanixNdb/NutanixNdb.node.js",
+			"dist/nodes/NutanixNdb/NutanixNdbWait.node.js"
 		]
 	},
 	"devDependencies": {

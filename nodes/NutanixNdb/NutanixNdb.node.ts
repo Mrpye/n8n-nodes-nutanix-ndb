@@ -10,8 +10,7 @@ import type {
 	INodeTypeDescription,
 } from 'n8n-workflow';
 import definitions from './operations.json';
-import { userDescription } from './resources/user';
-import { companyDescription } from './resources/company';
+import { getNdbOrigin } from './NdbUrl';
 type Parameter = {
 	name: string;
 	in: string;
@@ -74,17 +73,16 @@ function isRecord(value: unknown): value is IDataObject {
 }
 
 function createRequest(operation: Operation) {
-	return async function (this: IExecuteSingleFunctions, request: IHttpRequestOptions): Promise<IHttpRequestOptions> {
-		const base =new URL(request.baseURL ?? '');
-		const basePath = base.pathname.replace(/\/+$/, '');
-		if (!['https:', 'http:'].includes(base.protocol) || base.username || base.password || base.search || base.hash || !['', '/era/v0.9'].includes(basePath)) {
-			throw new NodeOperationError(this.getNode(), 'NDB URL must be an HTTP(S) server URL, optionally ending in /era/v0.9, without query parameters or credentials');
-		}
-		request.baseURL = base.origin;
+	return async function (
+		this: IExecuteSingleFunctions,
+		request: IHttpRequestOptions,
+	): Promise<IHttpRequestOptions> {
+		request.baseURL = getNdbOrigin(request.baseURL ?? '', this.getNode());
 
 		let url = `/era/v0.9${operation.path}`;
 		const filters: unknown = this.getNodeParameter('filters', {});
-		if (!isRecord(filters)) throw new NodeOperationError(this.getNode(), 'Filters must be an object');
+		if (!isRecord(filters))
+			throw new NodeOperationError(this.getNode(), 'Filters must be an object');
 		for (const parameter of operation.parameters) {
 			const name = fieldName(parameter);
 			const value = parameter.required ? this.getNodeParameter(name) : filters[name];
@@ -95,7 +93,10 @@ function createRequest(operation: Operation) {
 			if (parameter.in === 'path') {
 				const segment = String(value);
 				if (segment === '.' || segment === '..') {
-					throw new NodeOperationError(this.getNode(), `${label(parameter.name)} is not a valid path segment`);
+					throw new NodeOperationError(
+						this.getNode(),
+						`${label(parameter.name)} is not a valid path segment`,
+					);
 				}
 				url = url.replace(`{${parameter.name}}`, encodeURIComponent(segment));
 			} else if (parameter.in === 'query') {
@@ -109,7 +110,8 @@ function createRequest(operation: Operation) {
 		if (operation.body) {
 			const body = this.getNodeParameter('body', '');
 			if (body === '') {
-				if (operation.body.required) throw new NodeOperationError(this.getNode(), 'A JSON request body is required');
+				if (operation.body.required)
+					throw new NodeOperationError(this.getNode(), 'A JSON request body is required');
 			} else {
 				let parsed: unknown = body;
 				if (typeof body === 'string') {
@@ -140,26 +142,33 @@ function createRequest(operation: Operation) {
 
 function operationProperties(resource: string): INodeProperties[] {
 	const matching = operations.filter((operation) => operation.resource === resource);
-	const options: INodePropertyOptions[] = matching.map((operation) => ({
-		name: operation.name,
-		value: operation.id,
-		action: operation.name,
-		description: `${operation.method} ${operation.path}`,
-		routing: {
-			request: { method: operation.method as IHttpRequestMethods, url: `/era/v0.9${operation.path}` },
-			send: { preSend: [createRequest(operation)] },
-		},
-	})).sort((a, b) => a.name.localeCompare(b.name));
+	const options: INodePropertyOptions[] = matching
+		.map((operation) => ({
+			name: operation.name,
+			value: operation.id,
+			action: operation.name,
+			description: `${operation.method} ${operation.path}`,
+			routing: {
+				request: {
+					method: operation.method as IHttpRequestMethods,
+					url: `/era/v0.9${operation.path}`,
+				},
+				send: { preSend: [createRequest(operation)] },
+			},
+		}))
+		.sort((a, b) => a.name.localeCompare(b.name));
 	const defaultOperation = options[0].value;
-	const fields: INodeProperties[] = [{
-		displayName: 'Operation',
-		name: 'operation',
-		type: 'options',
-		noDataExpression: true,
-		displayOptions: { show: { resource: [resource] } },
-		options,
-		default: defaultOperation,
-	}];
+	const fields: INodeProperties[] = [
+		{
+			displayName: 'Operation',
+			name: 'operation',
+			type: 'options',
+			noDataExpression: true,
+			displayOptions: { show: { resource: [resource] } },
+			options,
+			default: defaultOperation,
+		},
+	];
 	for (const operation of matching) {
 		const show = { resource: [resource], operation: [operation.id] };
 		for (const parameter of operation.parameters.filter((p) => p.required)) {
@@ -174,7 +183,9 @@ function operationProperties(resource: string): INodeProperties[] {
 				placeholder: 'Add Filter',
 				default: {},
 				displayOptions: { show },
-				options: optional.map(parameterField).sort((a, b) => a.displayName.localeCompare(b.displayName)),
+				options: optional
+					.map(parameterField)
+					.sort((a, b) => a.displayName.localeCompare(b.displayName)),
 			});
 		}
 		if (operation.body) {
@@ -211,8 +222,16 @@ export class NutanixNdb implements INodeType {
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [
-			{ name: 'nutanixNdbBasicApi', required: true, displayOptions: { show: { authentication: ['basic'] } } },
-			{ name: 'nutanixNdbTokenApi', required: true, displayOptions: { show: { authentication: ['token'] } } },
+			{
+				name: 'nutanixNdbBasicApi',
+				required: true,
+				displayOptions: { show: { authentication: ['basic'] } },
+			},
+			{
+				name: 'nutanixNdbTokenApi',
+				required: true,
+				displayOptions: { show: { authentication: ['token'] } },
+			},
 		],
 		requestDefaults: {
 			baseURL: '={{$credentials.baseUrl}}',
@@ -224,7 +243,10 @@ export class NutanixNdb implements INodeType {
 				displayName: 'Authentication',
 				name: 'authentication',
 				type: 'options',
-				options: [{ name: 'Basic Auth', value: 'basic' }, { name: 'API Token', value: 'token' }],
+				options: [
+					{ name: 'Basic Auth', value: 'basic' },
+					{ name: 'API Token', value: 'token' },
+				],
 				default: 'basic',
 			},
 			{
@@ -244,9 +266,6 @@ export class NutanixNdb implements INodeType {
 				default: {},
 				options: [],
 			},
-			...userDescription,
-			...companyDescription,
-			
 		],
 	};
 }

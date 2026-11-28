@@ -17,7 +17,7 @@ You need an NDB server reachable from your n8n instance and credentials authoriz
 3. For **Basic Auth**, enter your NDB username and password. For **API Token**, enter the complete **Authorization Header** value, including any prefix required by your NDB authentication method.
 4. Save the credential and select it in the node.
 
-Use HTTPS with a certificate trusted by the n8n host. The current node does not provide an option to bypass certificate validation.
+Use HTTPS with a certificate trusted by the n8n host. The **Nutanix NDB Wait for Operations** node also offers **Ignore SSL Issues (Insecure)** in its Settings tab for servers with untrusted certificates. This disables certificate validation and should only be used when necessary.
 
 ## Operations
 
@@ -53,9 +53,18 @@ Available operations and their required fields depend on the selected resource. 
 
 For operations with a **JSON Body** field, provide a valid JSON object matching the schema named in the field description. The bulk alert update operation expects a JSON array instead. Required path parameters are shown as separate fields; optional query and header parameters are available under **Filters**.
 
+### Wait for operations
+
+The **Nutanix NDB Wait for Operations** node polls `/operations/short-info` with `hide-subops=true`. Select Basic Auth or API Token and add at least one filter: Database Server ID, Entity ID, Entity Name, Entity Type, or Operation ID. Multiple filters are sent together.
+
+The node requests status immediately, then waits for the configured interval between retries. Retry Count is the number of retries after the first request; `0` retries indefinitely. Empty results and non-terminal statuses are retried. Pass receives the response when at least one operation matches and all have status `5`; Fail receives it immediately if any has status `4`, or when retries are exhausted. Each output item contains `response` (the NDB response) and `polling` (the `reason` and number of `attempts`). API and configuration errors stop execution unless **Continue On Fail** is enabled, in which case they go to Fail.
+
+Waiting occurs in the running workflow process, not in n8n's persisted Wait state. Long or indefinite waits occupy an active execution and are interrupted by a restart. Input items are processed sequentially, so an indefinite wait for one item prevents later items from being processed.
+
 ## Compatibility
 
 This package targets the NDB REST API v0.9. A minimum supported n8n version and tested n8n/NDB version matrix have not yet been established.
+The wait-for-operations node requires an n8n version that provides `sleepUnlessExecutionCancelled` in `n8n-workflow`; it has been built against `n8n-workflow` 2.49.6.
 
 ## Resources
 
