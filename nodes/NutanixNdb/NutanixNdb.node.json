@@ -2,11 +2,12 @@
 	"node": "n8n-nodes-nutanix-ndb",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Data & Storage"],
+	"categories": ["Management", "Database"],
+	"alias": ["nutanix", "ndb", "database"],
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://github.com/Mrpye/n8n-nodes-nutanix-ndb?tab=readme-ov-file#credentials"
+				"url": "https://github.com/Mrpye/n8n-nodes-nutanix-ndb/?tab=readme-ov-file#Credentials"
 			}
 		],
 		"primaryDocumentation": [
