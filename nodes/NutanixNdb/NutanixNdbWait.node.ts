@@ -101,7 +101,7 @@ export class NutanixNdbWait implements INodeType {
 				displayName: 'Wait Interval',
 				name: 'waitInterval',
 				type: 'number',
-				typeOptions: { minValue: 0.001, numberPrecision: 3 },
+				typeOptions: { minValue: 0.01, numberPrecision: 2 },
 				default: 10,
 				description: 'Time to wait between requests',
 			},

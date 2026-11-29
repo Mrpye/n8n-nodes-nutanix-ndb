@@ -2,12 +2,18 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { NutanixNdbWait } = require('../dist/nodes/NutanixNdb/NutanixNdbWait.node.js');
 
-function context({ responses = [], parameters = [{}], credentials, signal, continueOnFail = false }) {
+function context({
+	responses = [],
+	parameters = [{}],
+	credentials,
+	signal,
+	continueOnFail = false,
+}) {
 	const requests = [];
 	const credentialItems = [];
 	const defaults = {
 		filters: { operationId: 'op-1' },
-		waitInterval: 0.001,
+		waitInterval: 0.01,
 		waitUnit: 'seconds',
 		retryCount: 2,
 		authentication: 'basic',
@@ -17,14 +23,17 @@ function context({ responses = [], parameters = [{}], credentials, signal, conti
 		credentialItems,
 		getInputData: () => parameters.map(() => ({ json: {} })),
 		getNode: () => ({ name: 'Wait', type: 'test', typeVersion: 1 }),
-		getNodeParameter: (name, index, fallback) => parameters[index][name] ?? defaults[name] ?? fallback,
+		getNodeParameter: (name, index, fallback) =>
+			parameters[index][name] ?? defaults[name] ?? fallback,
 		getCredentials: async (type, index) => {
 			credentialItems.push({ type, index });
-			return credentials?.[index] ?? {
-				baseUrl: 'https://ndb.example.com/era/v0.9/',
-				username: 'user',
-				password: 'password',
-			};
+			return (
+				credentials?.[index] ?? {
+					baseUrl: 'https://ndb.example.com/era/v0.9/',
+					username: 'user',
+					password: 'password',
+				}
+			);
 		},
 		getExecutionCancelSignal: () => signal,
 		continueOnFail: () => continueOnFail,
@@ -49,26 +58,48 @@ test('sends populated filters and routes a completed response to Pass', async ()
 	const payload = response('5', 5);
 	const ctx = context({
 		responses: [payload],
-		parameters: [{
-			filters: { dbserverId: 'db & one', entityId: 'entity', entityName: 'a/b', entityType: 'ERA_DATABASE', operationId: 'op' },
-			authentication: 'token',
-		}],
+		parameters: [
+			{
+				filters: {
+					dbserverId: 'db & one',
+					entityId: 'entity',
+					entityName: 'a/b',
+					entityType: 'ERA_DATABASE',
+					operationId: 'op',
+				},
+				authentication: 'token',
+			},
+		],
 		credentials: [{ baseUrl: 'https://ndb.example.com', authorization: 'Bearer token' }],
 	});
 	const result = await new NutanixNdbWait().execute.call(ctx);
 	assert.deepEqual(ctx.requests[0].qs, {
-		'hide-subops': true, 'dbserver-id': 'db & one', 'entity-id': 'entity',
-		'entity-name': 'a/b', 'entity-type': 'ERA_DATABASE', 'operation-id': 'op',
+		'hide-subops': true,
+		'dbserver-id': 'db & one',
+		'entity-id': 'entity',
+		'entity-name': 'a/b',
+		'entity-type': 'ERA_DATABASE',
+		'operation-id': 'op',
 	});
 	assert.equal(ctx.requests[0].url, 'https://ndb.example.com/era/v0.9/operations/short-info');
 	assert.equal(ctx.requests[0].headers.Authorization, 'Bearer token');
 	assert.equal(ctx.requests[0].skipSslCertificateValidation, false);
-	assert.deepEqual(result, [[{ json: { response: payload, polling: { reason: 'completed', attempts: 1 } }, pairedItem: { item: 0 } }], []]);
+	assert.deepEqual(result, [
+		[
+			{
+				json: { response: payload, polling: { reason: 'completed', attempts: 1 } },
+				pairedItem: { item: 0 },
+			},
+		],
+		[],
+	]);
 });
 
 test('exposes an opt-in SSL setting and applies it to every polling request', async () => {
 	const node = new NutanixNdbWait();
-	const setting = node.description.properties.find((property) => property.name === 'ignoreSslIssues');
+	const setting = node.description.properties.find(
+		(property) => property.name === 'ignoreSslIssues',
+	);
 	assert.equal(setting.isNodeSetting, true);
 	assert.equal(setting.default, false);
 	const ctx = context({
@@ -76,7 +107,10 @@ test('exposes an opt-in SSL setting and applies it to every polling request', as
 		parameters: [{ ignoreSslIssues: true }, { ignoreSslIssues: false }],
 	});
 	await node.execute.call(ctx);
-	assert.deepEqual(ctx.requests.map((request) => request.skipSslCertificateValidation), [true, true, false]);
+	assert.deepEqual(
+		ctx.requests.map((request) => request.skipSslCertificateValidation),
+		[true, true, false],
+	);
 });
 
 test('retries empty and running results and passes only when all are complete', async () => {
@@ -93,7 +127,10 @@ test('routes any failed operation and retry exhaustion to Fail', async () => {
 	assert.deepEqual(pass, []);
 	assert.equal(fail[0].json.polling.reason, 'operation_failed');
 	assert.equal(mixed.requests.length, 1);
-	const exhausted = context({ responses: [response(), response('2')], parameters: [{ retryCount: 1 }] });
+	const exhausted = context({
+		responses: [response(), response('2')],
+		parameters: [{ retryCount: 1 }],
+	});
 	const result = await new NutanixNdbWait().execute.call(exhausted);
 	assert.equal(result[1][0].json.polling.reason, 'retry_count_exhausted');
 	assert.equal(result[1][0].json.polling.attempts, 2);
@@ -128,7 +165,10 @@ test('zero retries polls until completion and different items use their own cred
 	const [pass, fail] = await new NutanixNdbWait().execute.call(ctx);
 	assert.equal(pass[0].json.polling.attempts, 3);
 	assert.equal(fail[0].pairedItem.item, 1);
-	assert.deepEqual(ctx.credentialItems.map((item) => item.index), [0, 1]);
+	assert.deepEqual(
+		ctx.credentialItems.map((item) => item.index),
+		[0, 1],
+	);
 	assert.equal(ctx.requests[0].auth.username, 'one');
 	assert.equal(ctx.requests[3].headers.Authorization, 'token');
 	assert.equal(ctx.requests[3].url, 'https://two.example.com/era/v0.9/operations/short-info');
@@ -136,15 +176,24 @@ test('zero retries polls until completion and different items use their own cred
 
 test('rejects invalid filters, settings, responses and API errors', async () => {
 	for (const params of [
-		{ filters: {} }, { filters: { entityName: '  ' } }, { waitInterval: 0 },
-		{ waitUnit: 'weeks' }, { retryCount: -1 }, { retryCount: 1.5 },
+		{ filters: {} },
+		{ filters: { entityName: '  ' } },
+		{ waitInterval: 0 },
+		{ waitUnit: 'weeks' },
+		{ retryCount: -1 },
+		{ retryCount: 1.5 },
 	]) {
 		const ctx = context({ parameters: [params] });
 		await assert.rejects(() => new NutanixNdbWait().execute.call(ctx));
 		assert.equal(ctx.requests.length, 0);
 	}
-	await assert.rejects(() => new NutanixNdbWait().execute.call(context({ responses: [{ operations: [{}] }] })), /invalid operations response/);
-	const badUrl = context({ credentials: [{ baseUrl: 'https://ndb.example.com/other', username: 'u', password: 'p' }] });
+	await assert.rejects(
+		() => new NutanixNdbWait().execute.call(context({ responses: [{ operations: [{}] }] })),
+		/invalid operations response/,
+	);
+	const badUrl = context({
+		credentials: [{ baseUrl: 'https://ndb.example.com/other', username: 'u', password: 'p' }],
+	});
 	await assert.rejects(() => new NutanixNdbWait().execute.call(badUrl), /NDB URL/);
 	const ctx = context({ responses: [new Error('NDB unavailable')], continueOnFail: true });
 	const result = await new NutanixNdbWait().execute.call(ctx);
