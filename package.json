@@ -10,7 +10,7 @@
 		"ndb"
 	],
 	"author": {
-		"name": "mrpye",
+		"name": "Andrew Pye",
 		"email": "stretchmaterp@googlemail.com"
 	},
 	"repository": {
@@ -51,5 +51,8 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"dependencies": {
+		"bcryptjs": "^3.0.3"
 	}
 }

@@ -154,6 +154,16 @@ function operationProperties(resource: string): INodeProperties[] {
 					url: `/era/v0.9${operation.path}`,
 				},
 				send: { preSend: [createRequest(operation)] },
+				// output: {
+				// 	postReceive: [
+				// 		{
+				// 			type: 'rootProperty' as const,
+				// 			properties: {
+				// 				property: 'responseData', // Unwraps response.results
+				// 			},
+				// 		},
+				// 	],
+				// },
 			},
 		}))
 		.sort((a, b) => a.name.localeCompare(b.name));
