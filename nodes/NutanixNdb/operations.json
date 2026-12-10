@@ -1,0 +1,2666 @@
+[
+  {
+    "resource": "alert",
+    "id": "getAlertById",
+    "name": "Get Alert by ID",
+    "method": "GET",
+    "path": "/alerts/{alertId}",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "alertId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "alert",
+    "id": "getAlertPolicyById",
+    "name": "Get Alert Policy by ID",
+    "method": "GET",
+    "path": "/alerts/policy/{alertPolicyId}",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "alertPolicyId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "alert",
+    "id": "getAlertPolicyByName",
+    "name": "Get Alert policy by name",
+    "method": "GET",
+    "path": "/alerts/policy/name/{alertPolicyName}",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "alertPolicyName",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "alert",
+    "id": "getAllAlertPolicies",
+    "name": "Get list of Alert poilicies",
+    "method": "GET",
+    "path": "/alerts/policy",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "alert",
+    "id": "getAllAlerts",
+    "name": "Get list of all Alerts",
+    "method": "GET",
+    "path": "/alerts",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "resolved",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "timeInterval",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "summary",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "alert",
+    "id": "getPurgePolicy",
+    "name": "Get Purge Policy",
+    "method": "GET",
+    "path": "/alerts/purgeInterval",
+    "parameters": [
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "alert",
+    "id": "updateAlertsBulk",
+    "name": "Resolve/acknowledge alerts",
+    "method": "PUT",
+    "path": "/alerts",
+    "parameters": [],
+    "body": {
+      "required": false,
+      "schema": "UpdateAlertModel",
+      "type": "array"
+    }
+  },
+  {
+    "resource": "alert",
+    "id": "updateAlertPolicy",
+    "name": "Update Alert Policy by ID",
+    "method": "PUT",
+    "path": "/alerts/policy/{alertPolicyId}",
+    "parameters": [
+      {
+        "name": "alertPolicyId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "UpdatePolicyByIDModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "alert",
+    "id": "updateAlert",
+    "name": "Update an Alert by ID",
+    "method": "PUT",
+    "path": "/alerts/{alertId}",
+    "parameters": [
+      {
+        "name": "alertId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "UpdateAlertModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "alert",
+    "id": "updatePurgePolicy",
+    "name": "Update Purge Policy",
+    "method": "PUT",
+    "path": "/alerts/purgeInterval",
+    "parameters": [
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "ERAAlertPurgeIntervalDTO",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "clone",
+    "id": "deregisterClone",
+    "name": "Deregister given Clone",
+    "method": "DELETE",
+    "path": "/clones/{clone_id}",
+    "parameters": [
+      {
+        "name": "clone_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "delete-tm",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "DeleteCloneModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "clone",
+    "id": "getClone",
+    "name": "Get Clone by value-type",
+    "method": "GET",
+    "path": "/clones/{clone_id}",
+    "parameters": [
+      {
+        "name": "clone_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load entities with entire details"
+      },
+      {
+        "name": "any-status",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Get entity(s) if it satisfies query criteria irrespective of status (retrieve even deleted)"
+      },
+      {
+        "name": "load-dbserver-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load cluster info"
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "clone",
+    "id": "getInputFileForCloneRefreshOperation",
+    "name": "Get Input file for Clone Refresh Operation",
+    "method": "GET",
+    "path": "/clones/refresh/{database_engine}/input-file",
+    "parameters": [
+      {
+        "name": "database_engine",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "clone",
+    "id": "getAllClones",
+    "name": "Get list of all Clones",
+    "method": "GET",
+    "path": "/clones",
+    "parameters": [
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "\"id\", \"name\", \"database-name\""
+      },
+      {
+        "name": "value",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load entities with entire details"
+      },
+      {
+        "name": "any-status",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Get entity(s) if it satisfies query criteria irrespective of status (retrieve even deleted)"
+      },
+      {
+        "name": "load-dbserver-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load cluster info"
+      },
+      {
+        "name": "order-by-dbserver-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "order-by-dbserver-logical-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "clone",
+    "id": "pushRefreshCloneWork",
+    "name": "Start Refresh Operation for given Clone",
+    "method": "POST",
+    "path": "/clones/{clone_id}/refresh",
+    "parameters": [
+      {
+        "name": "clone_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "RefreshCloneModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "clone",
+    "id": "updateClone",
+    "name": "Update given Clone",
+    "method": "PATCH",
+    "path": "/clones/{clone_id}",
+    "parameters": [
+      {
+        "name": "clone_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "set-lcm-config",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "unset-lcm-config",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "UpdateCloneModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "cluster",
+    "id": "deleteCluster",
+    "name": "Delete given Cluster",
+    "method": "DELETE",
+    "path": "/clusters/{cluster_id}",
+    "parameters": [
+      {
+        "name": "cluster_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "cluster",
+    "id": "getAllSupportedCloudTypes",
+    "name": "Get all supported Cloud Types",
+    "method": "GET",
+    "path": "/clusters/supported-clouds",
+    "parameters": [],
+    "body": null
+  },
+  {
+    "resource": "cluster",
+    "id": "getCluster",
+    "name": "Get cluster by ID",
+    "method": "GET",
+    "path": "/clusters/{cluster_id}",
+    "parameters": [
+      {
+        "name": "cluster_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "cluster",
+    "id": "getClusterByName",
+    "name": "Get Cluster by its name",
+    "method": "GET",
+    "path": "/clusters/name/{cluster_name}",
+    "parameters": [
+      {
+        "name": "cluster_name",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "cluster",
+    "id": "getAllClusters",
+    "name": "Get list of all Clusters",
+    "method": "GET",
+    "path": "/clusters",
+    "parameters": [
+      {
+        "name": "include-management-server-info",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "cluster",
+    "id": "updateCluster",
+    "name": "Update given Cluster",
+    "method": "PUT",
+    "path": "/clusters/{cluster_id}",
+    "parameters": [
+      {
+        "name": "cluster_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "UpdateClusterModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "database",
+    "id": "deregisterDatabase",
+    "name": "Deregister a database by ID",
+    "method": "DELETE",
+    "path": "/databases/{database_id}",
+    "parameters": [
+      {
+        "name": "database_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "DatabaseDeregisterInfo",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "database",
+    "id": "getAllDatabases",
+    "name": "Get all Databases",
+    "method": "GET",
+    "path": "/databases",
+    "parameters": [
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "\"id\", \"name\", \"database-name\""
+      },
+      {
+        "name": "value",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load entities with entire details"
+      },
+      {
+        "name": "load-dbserver-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load cluster info"
+      },
+      {
+        "name": "order-by-dbserver-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "order-by-dbserver-logical-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "database",
+    "id": "getDatabase",
+    "name": "Get Database by value type",
+    "method": "GET",
+    "path": "/databases/{database_id}",
+    "parameters": [
+      {
+        "name": "database_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load entities with entire details"
+      },
+      {
+        "name": "load-dbserver-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load cluster info"
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "database",
+    "id": "getInputFileForProvisionApplication",
+    "name": "Get Input File for Provisioning Application",
+    "method": "GET",
+    "path": "/app_types/{database_engine}/provision/input-file",
+    "parameters": [
+      {
+        "name": "database_engine",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "category",
+        "in": "query",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "database",
+    "id": "getInputFileForAddApplication",
+    "name": "Get Input File for Registering/Adding Application",
+    "method": "GET",
+    "path": "/app_types/{database_engine}/register/input-file",
+    "parameters": [
+      {
+        "name": "database_engine",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "category",
+        "in": "query",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "entity-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "database",
+    "id": "pushProvisionWork",
+    "name": "Provision a database",
+    "method": "POST",
+    "path": "/databases/provision",
+    "parameters": [],
+    "body": {
+      "required": true,
+      "schema": "ProvisionDatabaseModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "database",
+    "id": "pushRegisterDatabase",
+    "name": "Register an existing Database",
+    "method": "POST",
+    "path": "/databases/register",
+    "parameters": [],
+    "body": {
+      "required": false,
+      "schema": "RegisterDatabaseModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "database",
+    "id": "pushRestoreDatabase",
+    "name": "Restore Database",
+    "method": "POST",
+    "path": "/databases/{database_id}/restore",
+    "parameters": [
+      {
+        "name": "database_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "RestoreDatabaseModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "database",
+    "id": "updateDatabase",
+    "name": "Update a database",
+    "method": "PATCH",
+    "path": "/databases/{database_id}",
+    "parameters": [
+      {
+        "name": "database_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "set-lcm-config",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "unset-lcm-config",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": true,
+      "schema": "UpdateDatabaseModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServer",
+    "id": "deregisterHost",
+    "name": "Deregister Host",
+    "method": "DELETE",
+    "path": "/dbservers/{dbserver_id}",
+    "parameters": [
+      {
+        "name": "dbserver_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": true,
+      "schema": "DeRegisterDBServerModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServer",
+    "id": "getDBServer",
+    "name": "Get Database Server by value-type",
+    "method": "GET",
+    "path": "/dbservers/{dbserver_id}",
+    "parameters": [
+      {
+        "name": "dbserver_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "load-dbserver-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-databases",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-clones",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-metrics",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load entities with entire details"
+      },
+      {
+        "name": "curator",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Get entity(s) if it satisfies query criteria irrespective of status (retrieve even deleted)"
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "databaseServer",
+    "id": "getAllDBServers",
+    "name": "Get list of all Database Servers",
+    "method": "GET",
+    "path": "/dbservers",
+    "parameters": [
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "ip, name, vm-cluster-name, vm-cluster-uuid, dbserver-cluster-id, nx-cluster-id, fqdn"
+      },
+      {
+        "name": "value",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "load-dbserver-cluster",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-databases",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-clones",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-metrics",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "databaseServer",
+    "id": "patchDbServer",
+    "name": "Patch given Database server",
+    "method": "POST",
+    "path": "/dbservers/{dbserver_id}/patch",
+    "parameters": [
+      {
+        "name": "dbserver_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "PatchDBServerModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServer",
+    "id": "provisionDBServer",
+    "name": "Provision Database Server",
+    "method": "POST",
+    "path": "/dbservers/provision",
+    "parameters": [],
+    "body": {
+      "required": true,
+      "schema": "CreateDBServerModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServer",
+    "id": "registerDBServer",
+    "name": "Register an existing Database Server",
+    "method": "POST",
+    "path": "/dbservers/register",
+    "parameters": [],
+    "body": {
+      "required": false,
+      "schema": "RegisterDBServerModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServer",
+    "id": "updateDatabaseServer",
+    "name": "Update given Database Server",
+    "method": "PUT",
+    "path": "/dbservers/{dbserver_id}",
+    "parameters": [
+      {
+        "name": "dbserver_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "set-lcm-config",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "unset-lcm-config",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": true,
+      "schema": "UpdateDBServerModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServerPhysicalCluster",
+    "id": "deregisterDBServerCluster",
+    "name": "Deregister given DB Server Cluster by ID",
+    "method": "DELETE",
+    "path": "/dpcs/{dbserver-cluster-id}",
+    "parameters": [
+      {
+        "name": "dbserver-cluster-id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "DeregisterDBServerClusterModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServerPhysicalCluster",
+    "id": "getDBServerCluster",
+    "name": "Get DB server cluster by ID",
+    "method": "GET",
+    "path": "/dpcs/{dbserver-cluster-id}",
+    "parameters": [
+      {
+        "name": "dbserver-cluster-id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "id"
+      },
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "load-databases",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-clones",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-metrics",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "any-status",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "databaseServerPhysicalCluster",
+    "id": "getAllDBServerClusters",
+    "name": "Get list of all DB server clusters",
+    "method": "GET",
+    "path": "/dpcs",
+    "parameters": [
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "id"
+      },
+      {
+        "name": "load-databases",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-clones",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-metrics",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "any-status",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "databaseServerPhysicalCluster",
+    "id": "patchDbServerCluster",
+    "name": "Patch given DB Server Cluster",
+    "method": "POST",
+    "path": "/dpcs/{dbserver-cluster-id}/patch",
+    "parameters": [
+      {
+        "name": "dbserver-cluster-id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "PatchDBServerClusterModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServerPhysicalCluster",
+    "id": "provisionDBServerCluster",
+    "name": "Provision DB Server Cluster",
+    "method": "POST",
+    "path": "/dpcs/provision",
+    "parameters": [],
+    "body": {
+      "required": false,
+      "schema": "ProvisionDBServerPhysicalClusterModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServerPhysicalCluster",
+    "id": "registerDBServerCluster",
+    "name": "Register DB Server Cluster",
+    "method": "POST",
+    "path": "/dpcs/register",
+    "parameters": [],
+    "body": {
+      "required": false,
+      "schema": "RegisterDBServerPhysicalClusterModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "databaseServerPhysicalCluster",
+    "id": "updateDBServerClusterPartially",
+    "name": "Update DB Server Cluster Partially",
+    "method": "PUT",
+    "path": "/dpcs/{dbserver-cluster-id}",
+    "parameters": [
+      {
+        "name": "dbserver-cluster-id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "UpdateDBServerClusterModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "ndbResource",
+    "id": "addVlan",
+    "name": "Add a vLAN to NDB",
+    "method": "POST",
+    "path": "/resources/networks",
+    "parameters": [],
+    "body": {
+      "required": false,
+      "schema": "AddVlanModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "ndbResource",
+    "id": "addIPAddressPools",
+    "name": "Add IP address pools to a vLAN",
+    "method": "POST",
+    "path": "/resources/networks/{vlan_id}/ip-pool",
+    "parameters": [
+      {
+        "name": "vlan_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "AddIPPoolModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "ndbResource",
+    "id": "deleteVlan",
+    "name": "Delete a vLAN used by NDB",
+    "method": "DELETE",
+    "path": "/resources/networks/{vlan_id}",
+    "parameters": [
+      {
+        "name": "vlan_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "ndbResource",
+    "id": "getVlans",
+    "name": "Get Vlans",
+    "method": "GET",
+    "path": "/resources/networks",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "ndbResource",
+    "id": "removeIPAddressPools",
+    "name": "Remove IP address pools from a vLAN",
+    "method": "DELETE",
+    "path": "/resources/networks/{vlan_id}/ip-pool",
+    "parameters": [
+      {
+        "name": "vlan_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "RemoveIPPoolModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "ndbResource",
+    "id": "updateVlan",
+    "name": "Update a vLAN used by NDB",
+    "method": "PUT",
+    "path": "/resources/networks/{vlan_id}",
+    "parameters": [
+      {
+        "name": "vlan_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "AddVlanModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "ndbResource",
+    "id": "validateGatewayIP",
+    "name": "Validate gateway IP",
+    "method": "GET",
+    "path": "/resources/networks/validate-gateway",
+    "parameters": [
+      {
+        "name": "gateway-ip",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "operation",
+    "id": "getAllOperations",
+    "name": "Get list of all Operations",
+    "method": "GET",
+    "path": "/operations",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "days",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "sysOps",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "scheduledOps",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "internalOps",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "operation",
+    "id": "getEraOperationsShortInfo",
+    "name": "Get NDB Operations short information",
+    "method": "GET",
+    "path": "/operations/short-info",
+    "parameters": [
+      {
+        "name": "dbserver-id",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "era-server",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "ip",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "client-id",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "hide-subops",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "system-triggered",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "user-triggered",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "scheduled",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "date-submitted",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "from-time",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "to-time",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "days",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "entity-id",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "entity-name",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "entity-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "descending",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "operation-id",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "timestamp",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "operation",
+    "id": "getOperationDefinition",
+    "name": "Get Operation Definition by ID",
+    "method": "GET",
+    "path": "/operations/{operation_id}",
+    "parameters": [
+      {
+        "name": "operation_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "display",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "profile",
+    "id": "createProfile",
+    "name": "Create a Profile",
+    "method": "POST",
+    "path": "/profiles",
+    "parameters": [
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "CreateProfileModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "profile",
+    "id": "createProfileVersion",
+    "name": "Create Profile Version",
+    "method": "POST",
+    "path": "/profiles/{profile_id}/versions",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "profile_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "CreateProfileModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "profile",
+    "id": "deleteProfile",
+    "name": "Delete given Profile",
+    "method": "DELETE",
+    "path": "/profiles/{profile_id}",
+    "parameters": [
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "profile_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "profile",
+    "id": "deleteProfileVersion",
+    "name": "Delete Profile Version",
+    "method": "DELETE",
+    "path": "/profiles/{profile_id}/versions/{version-id}",
+    "parameters": [
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "profile_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "version-id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "profile",
+    "id": "getAllProfiles",
+    "name": "Get all Profiles",
+    "method": "GET",
+    "path": "/profiles",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "engine",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "Filter profiles by database engine."
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "Filter profiles by type."
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "Filter profiles by id"
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "Filter profile by name, this should be always used along with profile type"
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "profile",
+    "id": "getInputFile",
+    "name": "Get inputs for creating a profile",
+    "method": "GET",
+    "path": "/profiles/input-file",
+    "parameters": [
+      {
+        "name": "type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "engine",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "oracle_database, postgres_database, sqlserver_database, mariadb_database, mysql_database, saphana_database, mongodb_database"
+      },
+      {
+        "name": "topology",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "single, cluster"
+      },
+      {
+        "name": "db-version",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "Profile Name, this should be always used along with profile type"
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "profile",
+    "id": "getLatestProfileVersion",
+    "name": "Get Latest Profile Version",
+    "method": "GET",
+    "path": "/profiles/{profile_id}/versions/latest",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "profile_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "profile",
+    "id": "getProfileVersion",
+    "name": "Get Profile Version",
+    "method": "GET",
+    "path": "/profiles/{profile_id}/versions/{version-id}",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "profile_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the profile that you want to operate on. It can be obtained from the /profiles API"
+      },
+      {
+        "name": "version-id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the profile version that you want to operate on. It can be obtained from the /profiles?id=<profile-id> API"
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "profile",
+    "id": "updateProfile",
+    "name": "Update Profile",
+    "method": "PUT",
+    "path": "/profiles/{profile_id}",
+    "parameters": [
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "profile_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "UpdateProfileModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "profile",
+    "id": "updateProfileVersion",
+    "name": "Update Profile Version",
+    "method": "PUT",
+    "path": "/profiles/{profile_id}/versions/{version-id}",
+    "parameters": [
+      {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "profile_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "version-id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "UpdateProfileVersionModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "sla",
+    "id": "createSLA",
+    "name": "Create SLA from NDB Service",
+    "method": "POST",
+    "path": "/slas",
+    "parameters": [],
+    "body": {
+      "required": true,
+      "schema": "EraSlaDTO",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "sla",
+    "id": "deleteSLATemplate",
+    "name": "Delete SLA Template",
+    "method": "DELETE",
+    "path": "/slas/{sla_id}",
+    "parameters": [
+      {
+        "name": "sla_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "sla",
+    "id": "getAllSLAs",
+    "name": "Get all SLAs",
+    "method": "GET",
+    "path": "/slas",
+    "parameters": [],
+    "body": null
+  },
+  {
+    "resource": "sla",
+    "id": "getSLA",
+    "name": "Get SLA by ID",
+    "method": "GET",
+    "path": "/slas/{sla_id}",
+    "parameters": [
+      {
+        "name": "sla_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "sla",
+    "id": "getSLAByName",
+    "name": "Get SLA by Name",
+    "method": "GET",
+    "path": "/slas/name/{sla_name}",
+    "parameters": [
+      {
+        "name": "sla_name",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "sla",
+    "id": "updateSLA",
+    "name": "Update given SLA",
+    "method": "PUT",
+    "path": "/slas/{sla_id}",
+    "parameters": [
+      {
+        "name": "sla_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": true,
+      "schema": "EraSlaDTO",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "snapshot",
+    "id": "getSnapshotFiles",
+    "name": "Get Files protected in Snapshot",
+    "method": "GET",
+    "path": "/snapshots/{snapshot_id}/files",
+    "parameters": [
+      {
+        "name": "snapshot_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "snapshot",
+    "id": "getAllSnapshots",
+    "name": "Get list of all Snapshots",
+    "method": "GET",
+    "path": "/snapshots",
+    "parameters": [
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "\"type\", \"status\", \"protection-domain-id\", \"database-node\", \"snapshot-id\", \"time-machine\", \"latest\""
+      },
+      {
+        "name": "value",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "database-ids",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "Comma separated list of database-ids for which snapshots are to be fetched"
+      },
+      {
+        "name": "all",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "snapshot",
+    "id": "getSnapshot",
+    "name": "Get Snapshot by value-type",
+    "method": "GET",
+    "path": "/snapshots/{snapshot_id}",
+    "parameters": [
+      {
+        "name": "snapshot_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "load-replicated-child-snapshots",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "tag",
+    "id": "createTag",
+    "name": "Create a tag",
+    "method": "POST",
+    "path": "/tags",
+    "parameters": [],
+    "body": {
+      "required": true,
+      "schema": "TagModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "tag",
+    "id": "deleteTag",
+    "name": "Delete a tag",
+    "method": "DELETE",
+    "path": "/tags/{id}",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "tag",
+    "id": "getTags",
+    "name": "Get list of all Tags",
+    "method": "GET",
+    "path": "/tags",
+    "parameters": [
+      {
+        "name": "client_tz",
+        "in": "header",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "entityType",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "tag",
+    "id": "updateTag",
+    "name": "Update a tag",
+    "method": "PUT",
+    "path": "/tags/{id}",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": true,
+      "schema": "TagModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "timeMachine",
+    "id": "pushCloneWork",
+    "name": "Create Clone using given Time Machine",
+    "method": "POST",
+    "path": "/tms/{timemachine_id}/clones",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": true,
+      "schema": "CreateCloneUsingTimeMachineModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "timeMachine",
+    "id": "deleteSnapshot",
+    "name": "Delete Snapshot",
+    "method": "DELETE",
+    "path": "/snapshots/{snapshot_id}",
+    "parameters": [
+      {
+        "name": "snapshot-id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "deleteTimeMachine",
+    "name": "Delete Time Machine by ID",
+    "method": "DELETE",
+    "path": "/tms/{timemachine_id}",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "getTimeMachineCapability",
+    "name": "Get capability of given Time Machine",
+    "method": "GET",
+    "path": "/tms/{timemachine_id}/capability",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "load-db-logs",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "load-snapshots",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "getClonesForTimeMachine",
+    "name": "Get Clones for given Time Machine",
+    "method": "GET",
+    "path": "/tms/{timemachine_id}/clones",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "getInputFileForCloneOperation",
+    "name": "Get Input File for Clone Operation",
+    "method": "GET",
+    "path": "/tms/{timemachine_id}/clones/input-file",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "category",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "getInputFileForCloneOperationByTmName",
+    "name": "Get Input File for Clone Operation By Time Machine Name",
+    "method": "GET",
+    "path": "/tms/name/{timemachine_name}/clones/input-file",
+    "parameters": [
+      {
+        "name": "timemachine_name",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "category",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "getAllTimeMachines",
+    "name": "Get list of all Time Machines",
+    "method": "GET",
+    "path": "/tms",
+    "parameters": [
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "\"id\", \"name\""
+      },
+      {
+        "name": "value",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "load-database",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-clones",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "clone-tms",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "database-tms",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load entities with entire details"
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "getCandidateDbserversForTimeMachine",
+    "name": "Get list of Candidate Hosts/DBServers for given Time Machine",
+    "method": "GET",
+    "path": "/tms/{timemachine_id}/candidate-dbservers",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "usable",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "getTimeMachines",
+    "name": "Get Time Machine by value-type",
+    "method": "GET",
+    "path": "/tms/{timemachine_id}",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "It holds corresponding value for value type"
+      },
+      {
+        "name": "value-type",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "detailed",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": "Load entities with entire details"
+      },
+      {
+        "name": "load-database",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "load-clones",
+        "in": "query",
+        "required": false,
+        "type": "boolean",
+        "description": ""
+      },
+      {
+        "name": "time-zone",
+        "in": "query",
+        "required": false,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": null
+  },
+  {
+    "resource": "timeMachine",
+    "id": "pauseTimeMachine",
+    "name": "Pause the given Time Machine",
+    "method": "PATCH",
+    "path": "/tms/{timemachine_id}/pause",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "TimeMachinePauseModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "timeMachine",
+    "id": "resumeTimeMachine",
+    "name": "Resume given Time Machine",
+    "method": "PATCH",
+    "path": "/tms/{timemachine_id}/resume",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "TimeMachineResumeModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "timeMachine",
+    "id": "pushLogCatchupWork",
+    "name": "Start Log Catchup for given time machine",
+    "method": "POST",
+    "path": "/tms/{timemachine_id}/log-catchups",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": true,
+      "schema": "PerformLogCatchupModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "timeMachine",
+    "id": "pushSnapshotWork",
+    "name": "Take Snapshot",
+    "method": "POST",
+    "path": "/tms/{timemachine_id}/snapshots",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": false,
+      "schema": "TakeSnapshotModel",
+      "type": "object"
+    }
+  },
+  {
+    "resource": "timeMachine",
+    "id": "updateTimeMachine",
+    "name": "Update given Time Machine",
+    "method": "PATCH",
+    "path": "/tms/{timemachine_id}",
+    "parameters": [
+      {
+        "name": "timemachine_id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": ""
+      }
+    ],
+    "body": {
+      "required": true,
+      "schema": "UpdateTimeMachineModel",
+      "type": "object"
+    }
+  }
+]
