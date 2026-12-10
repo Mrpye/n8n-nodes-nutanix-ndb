@@ -88,7 +88,7 @@ docker volume create n8n_data
 
 docker run -d --name n8n-private-node -p 127.0.0.1:5682:5678 -v n8n-private-node-data:/home/node/.n8n customizedn8n:2.42.0
 
-docker create -it --name n8n -p 5678:5678 -e "GENERIC_TIMEZONE=Europe/London" -e "TZ=Europe/London" -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true  -v n8n_data:/home/node/.n8n customizedn8n:2.42.0
+docker create -it --name n8n2 -p 5678:5678 -e "GENERIC_TIMEZONE=Europe/London" -e "TZ=Europe/London" -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true  -v n8n_data:/home/node/.n8n sha256:c606ed246f3ba2a912f18daaf8321d1c7157e37a58d0002728ebcdf5a5a3fb8f
 
 
 
