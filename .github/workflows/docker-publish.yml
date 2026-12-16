@@ -36,6 +36,10 @@ jobs:
         id: image
         run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
 
+      - name: Read image version
+        id: version
+        run: echo "value=$(cat version.txt)" >> "$GITHUB_OUTPUT"
+
       - name: Generate image tags
         id: metadata
         uses: docker/metadata-action@v5
@@ -43,7 +47,7 @@ jobs:
           images: ${{ steps.image.outputs.name }}
           tags: |
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
-            type=ref,event=tag
+            type=raw,value=${{ steps.version.outputs.value }}
             type=sha,prefix=sha-,format=long
 
       - name: Set up Docker Buildx

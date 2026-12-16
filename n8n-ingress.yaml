@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: n8n-ingress
+  namespace: ndb-automation
+  labels:
+    app.kubernetes.io/instance: n8n
+    app.kubernetes.io/name: n8n
+    app.kubernetes.io/part-of: n8n
+  annotations:
+    meta.helm.sh/release-namespace: ndb-automation
+    traefik.ingress.kubernetes.io/router.tls: 'true'
+
+spec:
+  ingressClassName: kommander-traefik
+  rules:
+    - host: n8n.ndb-automation.co.uk
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: n8n-main
+                port:
+                  name: http
